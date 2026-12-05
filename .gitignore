@@ -1,0 +1,6 @@
+# 取得した元のリストと、作ったファイル一式
+lists/
+dist/
+__pycache__/
+node_modules/
+.wrangler/

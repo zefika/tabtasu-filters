@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tabtasu-filters",
+  "compatibility_date": "2026-10-01",
+  // 静的ファイルのみ。Workerスクリプトは持たず、build.py が作る dist/ をそのまま配信する。
+  // スクリプトを通さないため、リクエスト数の無料枠の対象にならない。
+  "assets": {
+    "directory": "./dist"
+  },
+  // 配信先は filters.zefika.co だけにする。同じCloudflareアカウントのゾーンなので、DNSと証明書はデプロイ時に作られる。
+  "workers_dev": false,
+  "routes": [{ "pattern": "filters.zefika.co", "custom_domain": true }]
+}

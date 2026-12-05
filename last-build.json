@@ -1,0 +1,35 @@
+{
+  "version": "202611231104",
+  "updatedAt": "2026-11-23T11:04:14Z",
+  "lists": [
+    "adblock.json"
+  ],
+  "rules": 117315,
+  "stats": {
+    "block": 105996,
+    "dropped: #$# rule": 339,
+    "dropped: #$?# rule": 49,
+    "dropped: #%# rule": 236,
+    "dropped: #?# rule": 1155,
+    "dropped: $csp": 6,
+    "dropped: $denyallow": 2,
+    "dropped: $document": 822,
+    "dropped: $generichide": 224,
+    "dropped: $method": 1,
+    "dropped: $object": 9,
+    "dropped: $popup": 2968,
+    "dropped: $redirect": 29,
+    "dropped: $redirect-rule": 1,
+    "dropped: $rewrite": 8,
+    "dropped: duplicate": 64,
+    "dropped: element hiding exception": 498,
+    "dropped: extended selector": 10,
+    "dropped: invalid selector": 41,
+    "dropped: regex pattern": 61,
+    "dropped: scriptlet or HTML filter": 35,
+    "dropped: unsupported domain": 332,
+    "element hiding": 9564,
+    "exception": 1754,
+    "hidden selector": 32170
+  }
+}

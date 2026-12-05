@@ -1,0 +1,50 @@
+# 元のフィルターを取得して変換し、WebKitで確かめてから filters.zefika.co へ配る。
+# 週1回の定期実行、mainへのpush、手動の実行で動く。プルリクエストでは配らず、テストと変換だけを行う。
+name: Update filters
+
+on:
+  schedule:
+    # 毎週月曜 03:17 UTC（日本時間 12:17）
+    - cron: "17 3 * * 1"
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-filters-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    # WKContentRuleListStoreでのコンパイルとセレクターの確認にWebKitが要るため、macOSで動かす。
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test the converter
+        run: python3 -m unittest discover -s tests
+
+      - name: Fetch, convert and check with WebKit
+        run: python3 build.py
+
+      - name: Deploy to filters.zefika.co
+        if: github.event_name != 'pull_request'
+        run: npx --yes wrangler@4 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      # 配った内容の記録を残す。GitHubは60日間動きのないリポジトリの定期実行を止めるため、毎回の記録が止まるのも防ぐ。
+      - name: Record the build
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add last-build.json
+          git diff --cached --quiet || git commit -m "配ったフィルターの記録を更新"
+          git push
